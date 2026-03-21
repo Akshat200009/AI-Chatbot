@@ -1,0 +1,17 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: #111;
+  color: white;
+}
+
+
+.nav-links span {
+  margin-left: 20px;
+  cursor: pointer;
+}
+.nav-links span:hover
+{
+    color: aqua;
+}

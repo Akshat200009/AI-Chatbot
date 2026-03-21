@@ -2,64 +2,54 @@ package com.chatbot.entities;
 
 import java.time.LocalDateTime;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonFormat;
+
+import jakarta.persistence.*;
 
 @Entity
-@Table
 public class Message {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private long mID;
-	@Column
-	private String content;
-	@Column
-	private String sender;
-	@Column
-	private LocalDateTime timestamp;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	public Message(long mID, String content, String sender, LocalDateTime timestamp) {
-		super();
-		this.mID = mID;
-		this.content = content;
-		this.sender = sender;
-		this.timestamp = timestamp;
-	}
+    private String sender;
+    
+    @Lob
+    @Column(columnDefinition = "TEXT")
+    private String content;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime timestamp;
 
-	public long getmID() {
-		return mID;
-	}
+    @ManyToOne
+    @JoinColumn(name = "conversation_id")
+    private Conversation conversation;
 
-	public void setmID(long mID) {
-		this.mID = mID;
-	}
+    public Message() {}
 
-	public String getContent() {
-		return content;
-	}
+    public String getSender() { return sender; }
+    public String getContent() { return content; }
 
-	public void setContent(String content) {
-		this.content = content;
-	}
+    public void setSender(String sender) {
+        this.sender = sender;
+    }
 
-	public String getSender() {
-		return sender;
-	}
+    public void setContent(String content) {
+        this.content = content;
+    }
 
-	public void setSender(String sender) {
-		this.sender = sender;
-	}
+    public void setConversation(Conversation conversation) {
+        this.conversation = conversation;
+    }
+    public Long getId() {
+        return id;
+    }
 
-	public LocalDateTime getTimestamp() {
-		return timestamp;
-	}
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
 
-	public void setTimestamp(LocalDateTime timestamp) {
-		this.timestamp = timestamp;
-	}
-}
+    public void setTimestamp(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
+    }
+   }
